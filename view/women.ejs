@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Collection</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff;
+}
+
+/* GLOBAL LINKS */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HERO */
+.hero {
+    min-height: 80vh;
+    background: url("https://framerusercontent.com/images/rH7E1wwREkndNOG45hwTJTxqums.jpg?width=1920&height=1323") center/cover no-repeat;
+    color: white;
+    position: relative;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: white;
+    font-size: 16px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* underline animation */
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background: #ff4d6d;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* LOGO */
+.logo a {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ICONS */
+.icons {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+}
+
+.icons i {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.icons i:hover {
+    color: #ff4d6d;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #000;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+}
+
+.mobile-menu li {
+    list-style: none;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+}
+
+.mobile-menu li a {
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.mobile-menu li a:hover {
+    color: #ff4d6d;
+}
+
+.mobile-menu.show {
+    display: flex;
+}
+
+/* HERO TEXT */
+.hero-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: lighter;
+}
+
+/* SECTION HEADER */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 80px 20px;
+}
+
+.badge {
+    background: #f2f2f2;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* GRID */
+.three-col {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARD */
+.product-card {
+    background: #eaeaea;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.wishlist,
+.add-cart {
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    background: transparent;
+    color: #333;
+    transition: 0.3s;
+}
+
+.wishlist:hover,
+.add-cart:hover {
+    color: #ff4d6d;
+}
+
+/* IMAGE */
+.img-box {
+    height: 350px;
+    width: 100%;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CARD INFO */
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.card-info h3 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.price {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+    .three-col {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .img-box {
+        height: 260px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px 20px 10px;
+    }
+
+    .section-header h1 {
+        font-size: 36px;
+    }
+}
+
+@media(max-width:768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .navbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+
+        <nav class="navbar">
+            <div>
+                <i class="fas fa-bars hamburger" onclick="toggleMenu()"></i>
+                <ul class="nav-links">
+                    <li>Men</li>
+                    <li>Women</li>
+                    <li>Our Story</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+
+            <div class="logo"><a href="/">MARION</a></div>
+
+            <div class="icons">
+                <i class="far fa-heart"></i>
+                <i class="fas fa-shopping-cart"></i>
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </nav>
+
+        <ul class="mobile-menu" id="mobileMenu">
+            <li><a href="/men">Men</a></li>
+            <li><a href="/women">Women</a></li>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="hero-text">
+            <h1>Elegant Styles<br>For Every Woman</h1>
+        </div>
+
+    </header>
+
+    <!-- HEADER -->
+    <div class="section-header">
+        <div>
+            <span class="badge">✦ Women Collection</span>
+            <h1>Fresh fashion<br>for her</h1>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section>
+        <div class="three-col">
+            <% for(let i=0;i<addproducts.length;i++){ %>
+                <div class="product-card">
+
+                    <div class="top-bar">
+                        <button class="wishlist"><i class="fa-solid fa-heart"></i></button>
+                        <form action="/cart" method="POST">
+                            <input type="hidden" value="<%=addproducts[i]._id%>" name="productId">
+                            <button class="add-cart" type="submit"><i class="fa-solid fa-cart-arrow-down"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="img-box">
+                        <img src="/image/<%= addproducts[i].image %>" alt="">
+                    </div>
+
+                    <div class="card-info">
+                        <div>
+                            <h3>
+                                <%= addproducts[i].proName %>
+                            </h3>
+                            <p class="price">$<%= addproducts[i].proPrice %> <span class="old-price">$79</span></p>
+                        </div>
+                    </div>
+
+                </div>
+                <% } %>
+
+        </div>
+    </section>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("mobileMenu").classList.toggle("show");
+        }
+    </script>
+
+</body>
+
+</html>
