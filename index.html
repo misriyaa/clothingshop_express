@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARION — Timeless Fashion Essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          colors: { accent: '#ff4d6d', brand: '#111111' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-white text-neutral-900 antialiased">
+
+  <!-- HERO SECTION -->
+  <header class="relative min-h-screen w-full overflow-hidden bg-neutral-900 text-white">
+    <img src="https://framerusercontent.com/images/gxGBTFS3NqzRZXXJyF039j1AQ.jpg?scale-down-to=2048&width=2400&height=1800"
+      onerror="this.onerror=null;this.src='./public/image/hero.avif'"
+      alt="MARION seasonal fashion campaign"
+      class="absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/60"></div>
+
+    <!-- NAVBAR -->
+    <nav class="relative z-20 mx-auto grid max-w-[1440px] grid-cols-3 items-center px-5 py-5 md:px-10">
+      <!-- LEFT -->
+      <div class="flex items-center gap-4">
+        <button type="button" data-mobile-menu-toggle class="text-xl md:hidden" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
+          <li><a href="./men.html" class="nav-underline">Men</a></li>
+          <li><a href="./women.html" class="nav-underline">Women</a></li>
+          <li><a href="#about" class="nav-underline">Our Story</a></li>
+        </ul>
+      </div>
+
+      <!-- CENTER -->
+      <div class="text-center">
+        <a href="./index.html" class="text-xl font-bold tracking-[0.18em] md:text-2xl">MARION</a>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="flex items-center justify-end gap-4 text-lg md:gap-5">
+        <button type="button" data-open-wishlist class="relative transition hover:text-accent" aria-label="Open wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span data-wishlist-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+        <a href="./cart.html" class="relative transition hover:text-accent" aria-label="Cart" title="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span data-cart-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-neutral-900">0</span>
+        </a>
+        <a href="./login.html" data-user-link class="transition hover:text-accent" aria-label="Account" title="Login">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <ul id="mobileMenu" class="relative z-20 hidden flex-col border-t border-white/15 bg-black/95 px-6 py-4 text-sm font-medium backdrop-blur md:hidden">
+      <li><a href="./men.html" class="block border-b border-white/10 py-3">Men</a></li>
+      <li><a href="./women.html" class="block border-b border-white/10 py-3">Women</a></li>
+      <li><a href="#about" class="block border-b border-white/10 py-3">Our Story</a></li>
+      <li><a href="#footer" class="block py-3">Contact</a></li>
+    </ul>
+
+    <!-- HERO TEXT -->
+    <div class="relative z-10 flex min-h-[calc(100vh-80px)] items-end px-6 pb-10 md:px-12 md:pb-16">
+      <div class="max-w-3xl">
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-medium uppercase tracking-widest backdrop-blur">
+          <span>✦</span> Autumn / Winter 2026
+        </p>
+        <h1 class="text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl md:text-7xl">
+          Timeless Essentials<br>for the Season
+        </h1>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#arrivals" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-200">
+            Shop New Arrivals
+          </a>
+          <a href="./men.html?category=All" class="rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20">
+            Browse All
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NEW ARRIVALS HEADER -->
+  <section id="arrivals" class="mx-auto max-w-[1240px] px-5 pt-14 md:px-8 md:pt-20">
+    <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+      <div>
+        <span class="inline-block rounded-full bg-neutral-900 px-3.5 py-1 text-xs font-medium text-white">✦ New Arrivals</span>
+        <h2 class="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+          Fresh fits in<br>our latest drop
+        </h2>
+      </div>
+      <a href="./men.html?category=All" class="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700">
+        See all collections
+      </a>
+    </div>
+
+    <div id="newArrivalsGrid" class="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3"></div>
+  </section>
+
+  <!-- VIDEO BANNER -->
+  <section class="mt-16 w-full overflow-hidden bg-neutral-900 md:mt-20">
+    <div class="relative h-[380px] w-full md:h-[580px]">
+      <video autoplay muted loop playsinline poster="./public/image/pic2.avif" class="h-full w-full object-cover">
+        <source src="https://framerusercontent.com/assets/tZkQWQqHkaDjOS2aRu06UvSAiY.mp4" type="video/mp4">
+      </video>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20"></div>
+    </div>
+  </section>
+
+  <!-- LATEST DROP HEADER -->
+  <section id="latest" class="mx-auto max-w-[1240px] px-5 py-14 md:px-8 md:py-20">
+    <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+      <div>
+        <span class="inline-block rounded-full bg-neutral-900 px-3.5 py-1 text-xs font-medium text-white">✦ Curated Edit</span>
+        <h2 class="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+          Fresh fits in<br>our latest drop
+        </h2>
+      </div>
+      <button type="button" id="seeAllLatestBtn" class="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700">
+        See all collections
+      </button>
+    </div>
+
+    <div id="latestDropGrid" class="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <!-- EDITORIAL CATEGORY ROWS -->
+  <section class="mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-20 md:px-8">
+    <!-- Row 1: Men -->
+    <div class="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl bg-neutral-100 p-5 md:grid-cols-2 md:p-8">
+      <div class="aspect-[4/4.2] w-full overflow-hidden rounded-2xl bg-neutral-200">
+        <img src="https://framerusercontent.com/images/Uv4VM4rvpvfRnmB5e1YXaDJXQ.png?width=918&height=1024"
+          onerror="this.onerror=null;this.src='./public/image/pic1.avif'"
+          alt="Men's collection"
+          class="h-full w-full object-cover transition duration-500 hover:scale-105">
+      </div>
+      <div class="flex flex-col items-center gap-4 px-4 py-6 text-center md:px-10">
+        <span class="rounded-full bg-neutral-900 px-3.5 py-1 text-xs font-medium text-white">New · Men's wear</span>
+        <h3 class="text-2xl font-semibold tracking-tight md:text-3xl">Premium modern collection for men</h3>
+        <p class="max-w-md text-sm leading-relaxed text-neutral-600">
+          Upgrade your daily look with crafted pieces made from the finest fabrics for lasting comfort and timeless style.
+        </p>
+        <div class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold shadow-sm">$45.00 – $180.00</div>
+        <a href="./men.html" class="rounded-full bg-neutral-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700">
+          All collections
+        </a>
+      </div>
+    </div>
+
+    <!-- Row 2: Women -->
+    <div class="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl bg-neutral-100 p-5 md:grid-cols-2 md:p-8">
+      <div class="order-2 flex flex-col items-center gap-4 px-4 py-6 text-center md:order-1 md:px-10">
+        <span class="rounded-full bg-neutral-900 px-3.5 py-1 text-xs font-medium text-white">New · Women's wear</span>
+        <h3 class="text-2xl font-semibold tracking-tight md:text-3xl">Premium modern collection for women</h3>
+        <p class="max-w-md text-sm leading-relaxed text-neutral-600">
+          Upgrade your daily look with crafted pieces made from the finest fabrics for lasting comfort and timeless style.
+        </p>
+        <div class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold shadow-sm">$45.00 – $180.00</div>
+        <a href="./women.html" class="rounded-full bg-neutral-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700">
+          All collections
+        </a>
+      </div>
+      <div class="order-1 aspect-[4/4.2] w-full overflow-hidden rounded-2xl bg-neutral-200 md:order-2">
+        <img src="https://framerusercontent.com/images/0g1kqNpbGUbeCR7eDqHjDWiv4s.png?width=937&height=1024"
+          onerror="this.onerror=null;this.src='./public/image/pic2.avif'"
+          alt="Women's collection"
+          class="h-full w-full object-cover transition duration-500 hover:scale-105">
+      </div>
+    </div>
+
+    <!-- Row 3: Kids -->
+    <div class="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl bg-neutral-100 p-5 md:grid-cols-2 md:p-8">
+      <div class="aspect-[4/4.2] w-full overflow-hidden rounded-2xl bg-neutral-200">
+        <img src="https://framerusercontent.com/images/MLJe7H4csZkBunu5nEk84enCjM.png?width=965&height=1024"
+          onerror="this.onerror=null;this.src='./public/image/pic3.avif'"
+          alt="Kids' collection"
+          class="h-full w-full object-cover transition duration-500 hover:scale-105">
+      </div>
+      <div class="flex flex-col items-center gap-4 px-4 py-6 text-center md:px-10">
+        <span class="rounded-full bg-neutral-900 px-3.5 py-1 text-xs font-medium text-white">New · Kids' edit</span>
+        <h3 class="text-2xl font-semibold tracking-tight md:text-3xl">Premium modern collection for kids</h3>
+        <p class="max-w-md text-sm leading-relaxed text-neutral-600">
+          Playful silhouettes tailored with soft, durable fabrics built to move effortlessly through every season.
+        </p>
+        <div class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold shadow-sm">$45.00 – $180.00</div>
+        <a href="./men.html?category=Kids" class="rounded-full bg-neutral-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700">
+          All collections
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT HERO 2 -->
+  <section id="about" class="relative flex h-[80vh] min-h-[480px] w-full items-end overflow-hidden bg-neutral-900 text-white md:h-[90vh]">
+    <img src="https://framerusercontent.com/images/oWSUFtR3bDasCYfqQvo87Nsno.jpg?width=1920&height=2339"
+      onerror="this.onerror=null;this.src='./public/image/pic2.avif'"
+      alt="About Marion"
+      class="absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative z-10 max-w-3xl p-8 md:p-16">
+      <p class="text-sm text-white/80">(About Marion)</p>
+      <h2 class="mt-4 text-3xl font-light leading-tight tracking-tight md:text-5xl">
+        Pieces beyond seasons, created to adapt and remain timeless
+      </h2>
+    </div>
+  </section>
+
+  <!-- MARQUEE GALLERY -->
+  <div class="marquee-viewport my-6">
+    <div class="marquee-track">
+      <img src="https://framerusercontent.com/images/RKHqirKYudVQ5JTdzLgtYYiscyE.jpg?width=900&height=1005" onerror="this.onerror=null;this.src='./public/image/pic1.avif'" alt="Lookbook 1" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/Jj83RPehAxcSrdT2qUTIWfCqIlo.jpg?scale-down-to=512&width=2400&height=2345" onerror="this.onerror=null;this.src='./public/image/pic2.avif'" alt="Lookbook 2" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/9sUkzKpCqb0zIJTTDlpOX5z7fQ.jpg?width=640&height=800" onerror="this.onerror=null;this.src='./public/image/pic3.avif'" alt="Lookbook 3" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/5B8YNblAlds6rKMqdKSlMTA.jpg?width=900&height=1005" onerror="this.onerror=null;this.src='./public/image/pic4.avif'" alt="Lookbook 4" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/z83GQCOcaXDbNQ7FO1SaGhG3eRw.jpg?width=900&height=1005" onerror="this.onerror=null;this.src='./public/image/hero.avif'" alt="Lookbook 5" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <!-- Duplicate for seamless loop -->
+      <img src="https://framerusercontent.com/images/RKHqirKYudVQ5JTdzLgtYYiscyE.jpg?width=900&height=1005" onerror="this.onerror=null;this.src='./public/image/pic1.avif'" alt="" aria-hidden="true" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/Jj83RPehAxcSrdT2qUTIWfCqIlo.jpg?scale-down-to=512&width=2400&height=2345" onerror="this.onerror=null;this.src='./public/image/pic2.avif'" alt="" aria-hidden="true" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/9sUkzKpCqb0zIJTTDlpOX5z7fQ.jpg?width=640&height=800" onerror="this.onerror=null;this.src='./public/image/pic3.avif'" alt="" aria-hidden="true" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/5B8YNblAlds6rKMqdKSlMTA.jpg?width=900&height=1005" onerror="this.onerror=null;this.src='./public/image/pic4.avif'" alt="" aria-hidden="true" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+      <img src="https://framerusercontent.com/images/z83GQCOcaXDbNQ7FO1SaGhG3eRw.jpg?width=900&height=1005" onerror="this.onerror=null;this.src='./public/image/hero.avif'" alt="" aria-hidden="true" class="m-2.5 h-56 w-52 shrink-0 rounded-xl object-cover md:h-72 md:w-72">
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="grid grid-cols-1 gap-4 bg-[#111] px-5 pt-10 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
+    <div class="rounded-xl bg-[#1e1e1e] px-6 py-7 text-center text-sm text-white">
+      <i class="fa-solid fa-box mb-2.5 block text-xl text-neutral-300"></i>
+      Free shipping from $149
+    </div>
+    <div class="rounded-xl bg-[#1e1e1e] px-6 py-7 text-center text-sm text-white">
+      <i class="fa-solid fa-rotate-left mb-2.5 block text-xl text-neutral-300"></i>
+      Easy returns within 30 days
+    </div>
+    <div class="rounded-xl bg-[#1e1e1e] px-6 py-7 text-center text-sm text-white">
+      <i class="fa-solid fa-shield mb-2.5 block text-xl text-neutral-300"></i>
+      Secure payments online
+    </div>
+    <div class="rounded-xl bg-[#1e1e1e] px-6 py-7 text-center text-sm text-white">
+      <i class="fa-solid fa-users mb-2.5 block text-xl text-neutral-300"></i>
+      24/7 customer support
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="bg-[#111] px-6 py-14 text-white md:px-10 md:py-16">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div>
+        <h2 class="text-5xl font-bold tracking-wider md:text-7xl">MARION</h2>
+        <p class="mt-3 text-sm text-neutral-400">© 2026 All Rights Reserved</p>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Navigation)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./index.html" class="hover:text-neutral-300">Home</a></li>
+          <li><a href="./men.html" class="hover:text-neutral-300">Men</a></li>
+          <li><a href="./women.html" class="hover:text-neutral-300">Women</a></li>
+          <li><a href="./men.html?category=Kids" class="hover:text-neutral-300">Kids</a></li>
+          <li><a href="#about" class="hover:text-neutral-300">Our Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Account)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./login.html" class="hover:text-neutral-300">Login</a></li>
+          <li><a href="./signup.html" class="hover:text-neutral-300">Sign Up</a></li>
+          <li><a href="./cart.html" class="hover:text-neutral-300">Shopping Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Help)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./profile.html" class="hover:text-neutral-300">My Profile</a></li>
+          <li><a href="mailto:support@marion.com" class="hover:text-neutral-300">Contact</a></li>
+          <li><a href="./index.html#about" class="hover:text-neutral-300">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/landing.js"></script>
+</body>
+
+</html>

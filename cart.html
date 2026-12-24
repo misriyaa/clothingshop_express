@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — MARION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          colors: { accent: '#ff4d6d', brand: '#111111' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="flex min-h-screen flex-col bg-neutral-100 text-neutral-900 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="border-b border-neutral-200 bg-white">
+    <nav class="mx-auto grid max-w-[1440px] grid-cols-3 items-center px-5 py-4 md:px-10">
+      <div class="flex items-center gap-4">
+        <button type="button" data-mobile-menu-toggle class="text-xl md:hidden" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="hidden items-center gap-6 text-sm font-medium text-neutral-700 md:flex">
+          <li><a href="./men.html" class="nav-underline hover:text-neutral-900">Men</a></li>
+          <li><a href="./women.html" class="nav-underline hover:text-neutral-900">Women</a></li>
+          <li><a href="./index.html#about" class="nav-underline hover:text-neutral-900">Our Story</a></li>
+          <li><a href="./login.html" class="nav-underline hover:text-neutral-900">Login</a></li>
+        </ul>
+      </div>
+
+      <div class="text-center">
+        <a href="./index.html" class="text-xl font-bold tracking-[0.18em] text-neutral-900 md:text-2xl">MARION</a>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 text-lg text-neutral-800 md:gap-5">
+        <button type="button" data-open-wishlist class="relative transition hover:text-rose-500" aria-label="Open wishlist">
+          <i class="far fa-heart"></i>
+          <span data-wishlist-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+        <a href="./cart.html" class="relative transition hover:text-neutral-500" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span data-cart-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-neutral-900 px-1 text-[10px] font-bold text-white">0</span>
+        </a>
+        <a href="./login.html" data-user-link class="transition hover:text-neutral-500" aria-label="Account">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+    </nav>
+
+    <ul id="mobileMenu" class="hidden flex-col border-t border-neutral-200 bg-neutral-950 px-6 py-4 text-sm font-medium text-white md:hidden">
+      <li><a href="./index.html" class="block border-b border-white/10 py-3">Home</a></li>
+      <li><a href="./men.html" class="block border-b border-white/10 py-3">Men</a></li>
+      <li><a href="./women.html" class="block border-b border-white/10 py-3">Women</a></li>
+      <li><a href="./login.html" class="block py-3">Login</a></li>
+    </ul>
+  </header>
+
+  <main class="mx-auto w-full max-w-[1140px] flex-1 px-5 py-10 md:py-14">
+    <h1 class="mb-8 text-3xl font-semibold tracking-tight">Shopping Cart</h1>
+
+    <!-- EMPTY STATE -->
+    <div id="cartEmptyState" class="hidden rounded-2xl bg-white px-6 py-20 text-center shadow-sm">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-2xl text-neutral-400">
+        <i class="fas fa-shopping-bag"></i>
+      </div>
+      <h2 class="text-xl font-semibold text-neutral-900">Your cart is empty</h2>
+      <p class="mt-2 text-sm text-neutral-500">Explore our latest drops and add your favorite pieces.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="./men.html" class="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white hover:bg-neutral-700">Shop Men</a>
+        <a href="./women.html" class="rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-medium text-neutral-800 hover:bg-neutral-50">Shop Women</a>
+      </div>
+    </div>
+
+    <!-- CART LAYOUT -->
+    <div id="cartContentLayout" class="grid grid-cols-1 gap-7 lg:grid-cols-[2fr_1fr]">
+      <section class="rounded-2xl bg-white p-5 shadow-sm md:p-7">
+        <div id="cartItemsList"></div>
+      </section>
+
+      <aside class="h-fit rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="mb-5 text-xl font-semibold">Order Summary</h2>
+
+        <div class="space-y-3 text-sm text-neutral-600">
+          <div class="flex items-center justify-between">
+            <span>Subtotal</span>
+            <span id="summarySubtotal" class="font-medium text-neutral-900">$0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Shipping</span>
+            <span id="summaryShipping" class="font-medium text-neutral-900">$0</span>
+          </div>
+          <div class="flex items-center justify-between border-t border-neutral-200 pt-3 text-base">
+            <strong class="text-neutral-900">Total</strong>
+            <strong id="summaryTotal" class="text-neutral-900">$0</strong>
+          </div>
+        </div>
+
+        <p id="freeShippingHint" class="mt-3 rounded-xl bg-neutral-100 px-3.5 py-2.5 text-xs text-neutral-600"></p>
+
+        <button type="button" id="checkoutBtn"
+          class="mt-5 w-full rounded-full bg-neutral-900 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">
+          Proceed to Checkout
+        </button>
+
+        <a href="./index.html" class="mt-3 block text-center text-xs font-medium text-neutral-500 hover:text-neutral-900">
+          Continue Shopping
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div class="modal-enter w-full max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 class="text-xl font-semibold text-neutral-900">Order Confirmed!</h2>
+      <p class="mt-2 text-sm text-neutral-600">
+        Order <strong id="confirmedOrderId" class="text-neutral-900"></strong> placed successfully for
+        <strong id="confirmedOrderTotal" class="text-neutral-900"></strong>.
+      </p>
+      <p class="mt-1 text-xs text-neutral-400">Stored locally in demo mode.</p>
+      <div class="mt-6 flex flex-col gap-2">
+        <a href="./index.html" class="w-full rounded-full bg-neutral-900 py-2.5 text-sm font-medium text-white hover:bg-neutral-700">Back to Home</a>
+        <button type="button" id="closeOrderModal" class="w-full rounded-full border border-neutral-300 py-2.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#111] px-6 py-12 text-white md:px-10">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div>
+        <h2 class="text-4xl font-bold tracking-wider md:text-5xl">MARION</h2>
+        <p class="mt-2 text-sm text-neutral-400">© 2026 All Rights Reserved</p>
+      </div>
+      <div>
+        <h4 class="mb-3 text-sm text-neutral-400">(Navigation)</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="./index.html" class="hover:text-neutral-300">Home</a></li>
+          <li><a href="./men.html" class="hover:text-neutral-300">Men</a></li>
+          <li><a href="./women.html" class="hover:text-neutral-300">Women</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-3 text-sm text-neutral-400">(Account)</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="./login.html" class="hover:text-neutral-300">Login</a></li>
+          <li><a href="./profile.html" class="hover:text-neutral-300">Profile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-3 text-sm text-neutral-400">(Help)</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="mailto:support@marion.com" class="hover:text-neutral-300">Contact</a></li>
+          <li><a href="./index.html#about" class="hover:text-neutral-300">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/cart.js"></script>
+</body>
+
+</html>

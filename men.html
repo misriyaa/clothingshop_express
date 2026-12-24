@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men's Collection — MARION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          colors: { accent: '#ff4d6d', brand: '#111111' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body data-default-category="Men" class="bg-white text-neutral-900 antialiased">
+
+  <!-- HERO -->
+  <header class="relative min-h-[70vh] overflow-hidden bg-neutral-900 text-white">
+    <img id="collectionHeroBg"
+      src="https://framerusercontent.com/images/sA3VeTybcoVw9K4C1rPzFocGCbE.jpg?width=1920&height=1280"
+      onerror="this.onerror=null;this.src='./public/image/pic1.avif'"
+      alt="Men's Collection"
+      class="absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/65"></div>
+
+    <nav class="relative z-20 mx-auto grid max-w-[1440px] grid-cols-3 items-center px-5 py-5 md:px-10">
+      <div class="flex items-center gap-4">
+        <button type="button" data-mobile-menu-toggle class="text-xl md:hidden" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
+          <li><a href="./men.html" class="nav-underline">Men</a></li>
+          <li><a href="./women.html" class="nav-underline">Women</a></li>
+          <li><a href="./index.html#about" class="nav-underline">Our Story</a></li>
+        </ul>
+      </div>
+
+      <div class="text-center">
+        <a href="./index.html" class="text-xl font-bold tracking-[0.18em] md:text-2xl">MARION</a>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 text-lg md:gap-5">
+        <button type="button" data-open-wishlist class="relative transition hover:text-accent" aria-label="Open wishlist">
+          <i class="far fa-heart"></i>
+          <span data-wishlist-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+        <a href="./cart.html" class="relative transition hover:text-accent" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span data-cart-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-neutral-900">0</span>
+        </a>
+        <a href="./login.html" data-user-link class="transition hover:text-accent" aria-label="Account">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+    </nav>
+
+    <ul id="mobileMenu" class="relative z-20 hidden flex-col border-t border-white/15 bg-black/95 px-6 py-4 text-sm font-medium backdrop-blur md:hidden">
+      <li><a href="./index.html" class="block border-b border-white/10 py-3">Home</a></li>
+      <li><a href="./men.html" class="block border-b border-white/10 py-3">Men</a></li>
+      <li><a href="./women.html" class="block py-3">Women</a></li>
+    </ul>
+
+    <div class="relative z-10 flex min-h-[calc(70vh-80px)] items-end px-6 pb-10 md:px-12 md:pb-14">
+      <h1 id="collectionHeroTitle" class="text-4xl font-light leading-tight tracking-tight sm:text-5xl md:text-6xl">
+        Elegant Styles<br>For Every Man
+      </h1>
+    </div>
+  </header>
+
+  <!-- HEADER + CONTROLS -->
+  <main class="mx-auto max-w-[1240px] px-5 py-12 md:px-8 md:py-16">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <span id="collectionBadge" class="inline-block rounded-full bg-neutral-100 px-3.5 py-1 text-xs font-medium text-neutral-800">✦ Men Collection</span>
+        <h2 id="collectionHeading" class="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+          Fresh fashion<br>for him
+        </h2>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-neutral-400"></i>
+          <input id="collectionSearch" type="search" placeholder="Search pieces..."
+            class="w-full rounded-full border border-neutral-300 py-2 pl-9 pr-4 text-sm outline-none transition focus:border-neutral-900 sm:w-56">
+        </div>
+        <select id="collectionSort"
+          class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm outline-none transition focus:border-neutral-900">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-5">
+      <div id="categoryFilterPills" class="flex flex-wrap gap-2"></div>
+      <span id="collectionCount" class="text-sm text-neutral-500">0 items</span>
+    </div>
+
+    <div id="collectionGrid" class="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#111] px-6 py-14 text-white md:px-10">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div>
+        <h2 class="text-5xl font-bold tracking-wider md:text-6xl">MARION</h2>
+        <p class="mt-3 text-sm text-neutral-400">© 2026 All Rights Reserved</p>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Navigation)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./index.html" class="hover:text-neutral-300">Home</a></li>
+          <li><a href="./men.html" class="hover:text-neutral-300">Men</a></li>
+          <li><a href="./women.html" class="hover:text-neutral-300">Women</a></li>
+          <li><a href="./men.html?category=Kids" class="hover:text-neutral-300">Kids</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Account)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./login.html" class="hover:text-neutral-300">Login</a></li>
+          <li><a href="./cart.html" class="hover:text-neutral-300">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Help)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./index.html#about" class="hover:text-neutral-300">Our Story</a></li>
+          <li><a href="mailto:support@marion.com" class="hover:text-neutral-300">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/collection.js"></script>
+</body>
+
+</html>

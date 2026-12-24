@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — MARION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          colors: { accent: '#ff4d6d', brand: '#111111' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-white text-neutral-900 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="border-b border-neutral-200 bg-white">
+    <nav class="mx-auto grid max-w-[1440px] grid-cols-3 items-center px-5 py-4 md:px-10">
+      <div class="flex items-center gap-4">
+        <button type="button" data-mobile-menu-toggle class="text-xl md:hidden" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="hidden items-center gap-6 text-sm font-medium text-neutral-700 md:flex">
+          <li><a href="./men.html" class="nav-underline hover:text-neutral-900">Men</a></li>
+          <li><a href="./women.html" class="nav-underline hover:text-neutral-900">Women</a></li>
+          <li><a href="./index.html#about" class="nav-underline hover:text-neutral-900">Our Story</a></li>
+        </ul>
+      </div>
+
+      <div class="text-center">
+        <a href="./index.html" class="text-xl font-bold tracking-[0.18em] text-neutral-900 md:text-2xl">MARION</a>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 text-lg text-neutral-800 md:gap-5">
+        <button type="button" data-open-wishlist class="relative transition hover:text-rose-500" aria-label="Open wishlist">
+          <i class="far fa-heart"></i>
+          <span data-wishlist-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+        <a href="./cart.html" class="relative transition hover:text-neutral-500" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span data-cart-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-neutral-900 px-1 text-[10px] font-bold text-white">0</span>
+        </a>
+        <a href="./login.html" data-user-link class="transition hover:text-neutral-500" aria-label="Account">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+    </nav>
+
+    <ul id="mobileMenu" class="hidden flex-col border-t border-neutral-200 bg-neutral-950 px-6 py-4 text-sm font-medium text-white md:hidden">
+      <li><a href="./index.html" class="block border-b border-white/10 py-3">Home</a></li>
+      <li><a href="./men.html" class="block border-b border-white/10 py-3">Men</a></li>
+      <li><a href="./women.html" class="block py-3">Women</a></li>
+    </ul>
+  </header>
+
+  <!-- NOT FOUND STATE -->
+  <section id="productNotFound" class="hidden mx-auto max-w-xl px-6 py-24 text-center">
+    <i class="fa-solid fa-box-open mb-4 text-4xl text-neutral-300"></i>
+    <h1 class="text-2xl font-semibold">Product not found</h1>
+    <p class="mt-2 text-sm text-neutral-500">This item may have been removed from our catalog.</p>
+    <a href="./index.html" class="mt-6 inline-block rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white hover:bg-neutral-700">Back to Home</a>
+  </section>
+
+  <!-- PRODUCT CONTENT -->
+  <main id="productDetailContent" class="mx-auto max-w-[1200px] px-5 py-10 md:px-8 md:py-14">
+    <nav class="mb-6 flex items-center gap-2 text-xs text-neutral-500">
+      <a href="./index.html" class="hover:text-neutral-900">Home</a>
+      <span>/</span>
+      <a id="crumbCategory" href="./men.html" class="hover:text-neutral-900">Collection</a>
+      <span>/</span>
+      <span class="text-neutral-900">Product</span>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-14">
+      <div class="overflow-hidden rounded-2xl bg-neutral-100">
+        <img id="detailImage" src="" alt="" class="aspect-[4/4.8] h-full w-full object-cover">
+      </div>
+
+      <div class="flex flex-col justify-center">
+        <span id="detailCategory" class="mb-3 inline-block w-fit rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700"></span>
+        <h1 id="detailName" class="text-3xl font-semibold tracking-tight md:text-4xl"></h1>
+
+        <div class="mt-4 flex items-baseline gap-3">
+          <span id="detailPrice" class="text-2xl font-bold text-neutral-900"></span>
+          <span id="detailOldPrice" class="text-base text-neutral-400 line-through"></span>
+        </div>
+
+        <p id="detailDescription" class="mt-5 max-w-lg text-sm leading-relaxed text-neutral-600 md:text-base"></p>
+
+        <!-- SIZE -->
+        <div class="mt-7">
+          <p class="mb-2.5 text-sm font-semibold text-neutral-900">Size</p>
+          <div id="sizeSelector" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <!-- QUANTITY -->
+        <div class="mt-7 flex items-center gap-4">
+          <span class="text-sm font-semibold text-neutral-900">Quantity</span>
+          <div class="flex items-center rounded-full border border-neutral-300 bg-white">
+            <button type="button" id="qtyMinus" class="px-3.5 py-2 text-sm font-semibold text-neutral-700 hover:text-neutral-900" aria-label="Decrease quantity">−</button>
+            <input id="detailQty" type="number" value="1" min="1" max="99" class="w-12 border-x border-neutral-200 py-1.5 text-center text-sm font-semibold outline-none">
+            <button type="button" id="qtyPlus" class="px-3.5 py-2 text-sm font-semibold text-neutral-700 hover:text-neutral-900" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <button type="button" id="addToCartBtn"
+            class="flex-1 rounded-full bg-neutral-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-700">
+            <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+          </button>
+          <button type="button" id="buyNowBtn"
+            class="flex-1 rounded-full bg-rose-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-rose-600">
+            <i class="fas fa-bolt mr-2"></i>Buy Now
+          </button>
+        </div>
+
+        <button type="button" id="detailWishlistBtn"
+          class="mt-4 inline-flex w-fit items-center gap-2 text-sm font-medium text-neutral-600 transition hover:text-neutral-900">
+          <i class="fa-regular fa-heart"></i> Save to Wishlist
+        </button>
+
+        <div class="mt-8 grid grid-cols-2 gap-3 border-t border-neutral-200 pt-6 text-xs text-neutral-600">
+          <div class="flex items-center gap-2"><i class="fa-solid fa-truck text-neutral-800"></i> Free shipping from $149</div>
+          <div class="flex items-center gap-2"><i class="fa-solid fa-rotate-left text-neutral-800"></i> 30-day easy returns</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <section class="mt-20 border-t border-neutral-200 pt-14">
+      <h2 class="text-2xl font-semibold tracking-tight">You may also like</h2>
+      <div id="relatedProductsGrid" class="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#111] px-6 py-14 text-white md:px-10">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div>
+        <h2 class="text-5xl font-bold tracking-wider md:text-6xl">MARION</h2>
+        <p class="mt-3 text-sm text-neutral-400">© 2026 All Rights Reserved</p>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Navigation)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./index.html" class="hover:text-neutral-300">Home</a></li>
+          <li><a href="./men.html" class="hover:text-neutral-300">Men</a></li>
+          <li><a href="./women.html" class="hover:text-neutral-300">Women</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Account)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./login.html" class="hover:text-neutral-300">Login</a></li>
+          <li><a href="./cart.html" class="hover:text-neutral-300">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-4 text-sm text-neutral-400">(Help)</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="./index.html#about" class="hover:text-neutral-300">Our Story</a></li>
+          <li><a href="mailto:support@marion.com" class="hover:text-neutral-300">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/product.js"></script>
+</body>
+
+</html>

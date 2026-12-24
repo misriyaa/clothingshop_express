@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile — MARION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          colors: { accent: '#ff4d6d', brand: '#111111' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="min-h-screen bg-neutral-100 text-neutral-900 antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="bg-[#111] px-5 py-4 text-white md:px-10">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between">
+      <a href="./index.html" class="text-xl font-bold tracking-[0.18em]">MARION</a>
+      <div class="flex items-center gap-5 text-lg">
+        <a href="./index.html" class="transition hover:text-neutral-300" title="Home"><i class="fa fa-home"></i></a>
+        <a href="./cart.html" class="relative transition hover:text-neutral-300" title="Cart">
+          <i class="fa fa-shopping-cart"></i>
+          <span data-cart-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">0</span>
+        </a>
+        <button type="button" id="logoutBtn" class="rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700">
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROFILE CARD -->
+  <main class="mx-auto max-w-4xl px-5 py-10">
+    <div class="overflow-hidden rounded-2xl bg-white shadow-lg">
+      <!-- TOP -->
+      <div class="bg-[#222] px-6 py-9 text-center text-white">
+        <div class="relative mx-auto h-32 w-32">
+          <img id="profileAvatar" src="" alt="Profile photo"
+            class="hidden h-32 w-32 rounded-full border-4 border-white object-cover shadow-md">
+          <div id="profileAvatarFallback"
+            class="flex h-32 w-32 items-center justify-center rounded-full border-4 border-white bg-neutral-700 text-3xl font-bold text-white">
+            M
+          </div>
+          <label for="profileAvatarInput" title="Change photo"
+            class="absolute bottom-1 right-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-neutral-900 shadow transition hover:bg-neutral-200">
+            <i class="fa-solid fa-camera text-sm"></i>
+          </label>
+          <input id="profileAvatarInput" type="file" accept="image/*" class="hidden">
+        </div>
+
+        <h1 id="profileDisplayName" class="mt-4 text-2xl font-semibold">User</h1>
+        <p id="profileRoleLabel" class="mt-1 text-sm text-neutral-300">Customer Profile</p>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_2fr]">
+        <aside class="border-b border-neutral-200 p-7 md:border-b-0 md:border-r">
+          <h2 class="mb-4 text-lg font-semibold">Account Info</h2>
+          <dl class="space-y-3.5 text-sm">
+            <div>
+              <dt class="text-xs uppercase tracking-wide text-neutral-400">Username</dt>
+              <dd id="infoUsername" class="font-medium text-neutral-800">—</dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wide text-neutral-400">Email</dt>
+              <dd id="infoEmail" class="break-all font-medium text-neutral-800">—</dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wide text-neutral-400">Phone</dt>
+              <dd id="infoPhone" class="font-medium text-neutral-800">—</dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wide text-neutral-400">City</dt>
+              <dd id="infoCity" class="font-medium text-neutral-800">—</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section class="p-7">
+          <h2 class="mb-5 text-lg font-semibold">Edit Profile</h2>
+          <form id="editProfileForm" class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <input type="text" name="username" placeholder="Full Name" required
+                class="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-neutral-900">
+              <input type="email" name="email" placeholder="Email" required
+                class="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-neutral-900">
+              <input type="tel" name="phone" placeholder="Phone"
+                class="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-neutral-900">
+              <input type="text" name="city" placeholder="City"
+                class="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-neutral-900">
+            </div>
+            <textarea name="address" rows="3" placeholder="Address"
+              class="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-neutral-900"></textarea>
+            <button type="submit"
+              class="rounded-full bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700">
+              Save Changes
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/profile.js"></script>
+</body>
+
+</html>

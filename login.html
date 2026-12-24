@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — MARION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          colors: { accent: '#ff4d6d', brand: '#111111' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="relative min-h-screen bg-neutral-900 text-white antialiased">
+  <img src="https://framerusercontent.com/images/gxGBTFS3NqzRZXXJyF039j1AQ.jpg"
+    onerror="this.onerror=null;this.src='./public/image/hero.avif'"
+    alt=""
+    class="fixed inset-0 h-full w-full object-cover">
+  <div class="fixed inset-0 bg-black/50"></div>
+
+  <div class="relative z-10 flex min-h-screen flex-col">
+    <!-- NAVBAR -->
+    <nav class="mx-auto grid w-full max-w-[1440px] grid-cols-3 items-center px-5 py-5 md:px-10">
+      <div class="flex items-center gap-4">
+        <button type="button" data-mobile-menu-toggle class="text-xl md:hidden" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
+          <li><a href="./men.html" class="nav-underline">Men</a></li>
+          <li><a href="./women.html" class="nav-underline">Women</a></li>
+          <li><a href="./index.html#about" class="nav-underline">Our Story</a></li>
+          <li><a href="./login.html" class="nav-underline">Login</a></li>
+        </ul>
+      </div>
+
+      <div class="text-center">
+        <a href="./index.html" class="text-xl font-bold tracking-[0.18em] md:text-2xl">MARION</a>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 text-lg md:gap-5">
+        <button type="button" data-open-wishlist class="relative transition hover:text-accent" aria-label="Open wishlist">
+          <i class="far fa-heart"></i>
+          <span data-wishlist-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+        <a href="./cart.html" class="relative transition hover:text-accent" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span data-cart-badge class="hidden absolute -right-2 -top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-neutral-900">0</span>
+        </a>
+        <a href="./login.html" data-user-link class="transition hover:text-accent" aria-label="Account">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+    </nav>
+
+    <ul id="mobileMenu" class="hidden flex-col border-t border-white/15 bg-black/95 px-6 py-4 text-sm font-medium md:hidden">
+      <li><a href="./index.html" class="block border-b border-white/10 py-3">Home</a></li>
+      <li><a href="./men.html" class="block border-b border-white/10 py-3">Men</a></li>
+      <li><a href="./women.html" class="block border-b border-white/10 py-3">Women</a></li>
+      <li><a href="./signup.html" class="block py-3">Sign Up</a></li>
+    </ul>
+
+    <!-- LOGIN CARD -->
+    <main class="flex flex-1 items-center justify-center px-4 py-10">
+      <div class="w-full max-w-sm rounded-2xl border border-white/10 bg-black/75 p-8 shadow-2xl backdrop-blur-md">
+        <h1 class="mb-6 text-center text-2xl font-semibold">Login</h1>
+
+        <div id="authError" class="hidden mb-4 rounded-lg bg-rose-500/20 px-3.5 py-2.5 text-center text-xs font-medium text-rose-200 ring-1 ring-rose-400/40"></div>
+
+        <form id="loginForm" class="space-y-4">
+          <input type="email" name="loginemail" placeholder="Email" required
+            class="w-full rounded-lg bg-white/95 px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-rose-400">
+          <input type="password" name="loginpassword" placeholder="Password" required
+            class="w-full rounded-lg bg-white/95 px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 outline-none focus:ring-2 focus:ring-rose-400">
+          <button type="submit"
+            class="w-full rounded-full bg-[#fc7272] py-3 text-sm font-semibold text-white transition hover:bg-rose-500">
+            Login
+          </button>
+        </form>
+
+        <p class="mt-5 text-center text-sm text-neutral-300">
+          Don't have an account?
+          <a href="./signup.html" class="font-semibold text-white underline-offset-4 hover:underline">Sign up</a>
+        </p>
+
+        <!-- DEMO ACCOUNT -->
+        <div class="mt-6 border-t border-white/15 pt-4 text-center text-xs text-neutral-300">
+          <p class="mb-2.5 uppercase tracking-wider text-neutral-400">Demo Account</p>
+          <button type="button" data-fill-demo data-email="user@marion.com" data-password="user123"
+            class="w-full rounded-lg bg-white/10 py-2 font-medium transition hover:bg-white/20">
+            Fill Customer Demo Login
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+
+</html>
